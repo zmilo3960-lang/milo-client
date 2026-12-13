@@ -33,7 +33,7 @@ public final class Config {
             }
             root.add(m.name, o);
         }
-        root.add("panels", ClickGuiScreen.savePanels());
+        root.add("layout2", ClickGuiScreen.savePanels());
         try {
             Files.createDirectories(file(profile).getParent());
             Files.writeString(file(profile), GSON.toJson(root));
@@ -55,7 +55,7 @@ public final class Config {
                 if (o.has("key")) m.key = o.get("key").getAsInt();
                 if (o.has("enabled") && m.persistent()) m.setEnabled(o.get("enabled").getAsBoolean());
             }
-            if (root.has("panels")) ClickGuiScreen.loadPanels(root.getAsJsonObject("panels"));
+            if (root.has("layout2")) ClickGuiScreen.loadPanels(root.getAsJsonObject("layout2"));
         } catch (IOException | RuntimeException e) {
             Notifier.push("Config defekt: " + e.getMessage());
         }
